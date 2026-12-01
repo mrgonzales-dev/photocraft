@@ -4,7 +4,7 @@
 //! cargo run --release -p photocraft-engine --example bench_live_stroke -- [w] [h] [depth] [size] [points]
 
 use photocraft_engine::Session;
-use photocraft_engine::brush_cmds::LiveStroke;
+use photocraft_engine::brush_cmds::{LiveStroke, LiveStrokeExt};
 use photocraft_engine::paint::StrokePoint;
 use serde_json::{Value, json};
 use std::time::Instant;

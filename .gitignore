@@ -1,5 +1,5 @@
 *~
-plan/
+/plan/
 /target
 target/
 /dist
@@ -12,3 +12,8 @@ target/
 *.log
 __pycache__/
 /graphify-out/
+
+# Checked out inside the workspace by the shared nightly workflows (craft-common-actions).
+/.nightly-tools
+/.nightly-input
+/craft-i18n
