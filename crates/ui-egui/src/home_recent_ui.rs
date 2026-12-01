@@ -61,7 +61,7 @@ impl Stamp {
     /// `OPEN_DOC_REGEN_INTERVAL`. While it is held a repaint is scheduled, so the last revision is still picked up.
     #[cfg(not(target_arch = "wasm32"))]
     fn held_revision(&mut self, revision: u64, ctx: &egui::Context) -> u64 {
-        let now = std::time::Instant::now();
+        let now = web_time::Instant::now();
         match self.open {
             Some((held, _)) if held == revision => held,
             Some((held, moved)) if now.duration_since(moved) < OPEN_DOC_REGEN_INTERVAL => {
@@ -87,7 +87,7 @@ impl Stamp {
         let due = focus_gained || self.disk.as_ref().is_none_or(|d| d.checked.elapsed() >= RECHECK_INTERVAL);
         if due {
             let seen = std::fs::metadata(path).ok().map(|m| (m.modified().ok(), m.len()));
-            self.disk = Some(DiskStamp { seen, checked: std::time::Instant::now() });
+            self.disk = Some(DiskStamp { seen, checked: web_time::Instant::now() });
         }
         match self.disk.as_ref().and_then(|d| d.seen) {
             Some((modified, len)) => Revision::of(&(self.generation, modified, len)),

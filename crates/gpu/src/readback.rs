@@ -111,7 +111,7 @@ pub fn render_to_vec_stats(
 #[cfg(not(target_arch = "wasm32"))]
 fn poll_wait_cancellable<E>(device: &wgpu::Device, timeout: std::time::Duration, ctl: &Interrupt<'_>) -> Result<(), ReadbackError<E>> {
     const SLICE: std::time::Duration = std::time::Duration::from_millis(100);
-    let start = std::time::Instant::now();
+    let start = web_time::Instant::now();
     loop {
         if ctl.cancelled() {
             return Err(ReadbackError::Cancelled);

@@ -421,7 +421,7 @@ mod tests {
         let doc = Document::new("huge", photocraft_doc::Size::new(100_000, 100_000), photocraft_doc::ColorMode::Rgb, photocraft_color::SampleType::U8);
         let mut small = Surface::new(photocraft_color::PixelFormat::GRAY8);
         small.fill_rect(Rect::new(10, 10, 20, 20), &[1.0]);
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         let one = apply(&doc, None, Some(small.clone()), &[SelectionEdit::Invert]).expect("almost everything selected");
         assert!(one.sample_channel(15, 15, 0) < 0.01 && one.sample_channel(99_999, 99_999, 0) > 0.99 && one.sample_channel(50_000, 5, 0) > 0.99);
         let odd = apply(&doc, None, Some(small.clone()), &vec![SelectionEdit::Invert; 4095]).expect("inverted");
@@ -448,7 +448,7 @@ mod tests {
         let brush = SelectionEdit::Brush { points: diagonal.clone(), size: 1.0, hardness: 100.0, add: true };
         let lasso = SelectionEdit::Lasso { points: vec![(0.0, 0.0), (99_999.0, 99_999.0), (0.0, 1.5)], add: true };
         assert!(check_size(&[brush.clone(), lasso.clone()], canvas).is_ok());
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         for edit in [&brush, &lasso] {
             let s = apply(&doc, None, Some(small.clone()), std::slice::from_ref(edit)).expect("painted");
             assert!(s.tile_count() < 1500, "{}", s.tile_count());

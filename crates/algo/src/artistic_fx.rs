@@ -1608,7 +1608,7 @@ mod tests {
         for y in (0..h).step_by(9) {
             s.fill_rect(Rect::new(0, y, w, y + 3), &[0.9, 0.8, 0.2, 1.0]);
         }
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         std::hint::black_box(crate::apply_in(
             &s,
             &FilterParams::AddNoise { amount: 10.0, distribution: crate::Distribution::Uniform, monochromatic: true, seed: 1 },
@@ -1621,7 +1621,7 @@ mod tests {
         let mut total = 0.0;
         for f in crate::GalleryFilter::ALL {
             let fp = FilterParams::FilterGallery { effects: vec![GalleryEffect::new(*f)] };
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             std::hint::black_box(crate::apply_in(&s, &fp, b, b, None, b));
             let ms = t.elapsed().as_secs_f64() * 1000.0;
             total += ms;

@@ -1568,7 +1568,7 @@ mod tests {
         let waited = mcp.headless_wait("filter.blur.gaussianBlur".into(), json!({"radius": 1000}), &mut waiter, (0, 1));
         assert!(tokio::time::timeout(std::time::Duration::from_millis(50), waited).await.is_err(), "the start waits for the lock");
         holder.join().unwrap();
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         loop {
             tokio::time::sleep(std::time::Duration::from_millis(10)).await;
             let (started, running) = mcp.headless_op(|h| Ok((!h.session.jobs_with_recent().is_empty(), h.session.has_jobs()))).await.unwrap().unwrap();
@@ -1610,9 +1610,9 @@ mod tests {
         });
         acquired.recv().unwrap();
         async fn until(what: &str, done: impl Fn() -> bool) {
-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+            let deadline = web_time::Instant::now() + std::time::Duration::from_secs(30);
             while !done() {
-                assert!(std::time::Instant::now() < deadline, "timed out waiting until {what}");
+                assert!(web_time::Instant::now() < deadline, "timed out waiting until {what}");
                 tokio::time::sleep(std::time::Duration::from_millis(5)).await;
             }
         }
@@ -1818,7 +1818,7 @@ mod tests {
         .await
         .unwrap()
         .unwrap();
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         loop {
             let inspected = mcp.headless_op(|h| h.inspect(None)).await.unwrap().unwrap();
             if inspected["history"].as_array().unwrap().last().unwrap() == "Gaussian Blur" {

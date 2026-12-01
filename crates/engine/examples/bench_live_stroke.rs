@@ -60,10 +60,8 @@ fn main() {
     let per = 6;
     let mut i = 1;
     while i < n_pts {
-        let chunk: Vec<StrokePoint> = pts[i..(i + per).min(n_pts)]
-            .iter()
-            .map(|v| StrokePoint::new(v[0].as_f64().unwrap_or(0.0), v[1].as_f64().unwrap_or(0.0), 1.0))
-            .collect();
+        let chunk: Vec<StrokePoint> =
+            pts[i..(i + per).min(n_pts)].iter().map(|v| StrokePoint::new(v[0].as_f64().unwrap_or(0.0), v[1].as_f64().unwrap_or(0.0), 1.0)).collect();
         let t = Instant::now();
         let _ = live.push(&chunk);
         push_times.push(ms(t));

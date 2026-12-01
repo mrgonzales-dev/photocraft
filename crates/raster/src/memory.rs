@@ -157,7 +157,7 @@ pub fn try_reserve_operation(bytes: u64) -> Result<Reservation, String> {
     // It fits on its own: wait (bounded) for concurrent operations to return their working
     // sets instead of failing an operation that only overlapped another one.
     #[cfg(not(target_arch = "wasm32"))]
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    let deadline = web_time::Instant::now() + std::time::Duration::from_secs(30);
     loop {
         if RESERVED.try_update(Ordering::AcqRel, Ordering::Relaxed, |n| n.checked_add(bytes).filter(|next| *next <= available)).is_ok() {
             return Ok(Reservation(bytes));
@@ -166,7 +166,7 @@ pub fn try_reserve_operation(bytes: u64) -> Result<Reservation, String> {
         return Err(refused());
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let now = std::time::Instant::now();
+            let now = web_time::Instant::now();
             if now >= deadline {
                 return Err(refused());
             }

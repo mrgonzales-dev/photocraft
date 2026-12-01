@@ -19,6 +19,7 @@ lz4_flex = { version = "0.11", default-features = false, features = ["std", "saf
 
 # Native only: converting a region's tiles is independent per tile, so it runs on all cores;
 # sysinfo reads the physical RAM size for the memory limit.
+web-time = { workspace = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rayon = { workspace = true }
 sysinfo = { version = "=0.40.1", default-features = false, features = ["system"] }

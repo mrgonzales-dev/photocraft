@@ -387,7 +387,7 @@ mod tests {
             ("filter.render.tree", json!({"baseTreeType": 6, "leavesAmount": 100})),
             ("filter.render.pictureFrame", json!({"frame": 1})),
         ] {
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             let r = s.execute(id, p).unwrap();
             println!("{id}: {:?} ({} prims)", t.elapsed(), r["primitives"]);
         }

@@ -367,14 +367,14 @@ mod tests {
         let p = PatternImage { width: 128, height: 128, data: (0..128 * 128).map(|i| (i % 251) as f32 / 251.0).collect() };
         let n = 4_000_000;
         for round in 0..3 {
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             let mut s = 0.0f32;
             for i in 0..n {
                 let (fx, fy) = ((i % 2000) as f32 * 1.25 - 40.5, (i / 2000) as f32 * 1.25 - 40.5);
                 s += old_bilinear(&p, fx.floor(), fy.floor(), fx.fract(), fy.fract());
             }
             let old = t.elapsed();
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             let mut s2 = 0.0f32;
             for i in 0..n {
                 let (fx, fy) = ((i % 2000) as f32 * 1.25 - 40.5, (i / 2000) as f32 * 1.25 - 40.5);

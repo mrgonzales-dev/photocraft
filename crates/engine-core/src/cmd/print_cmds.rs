@@ -341,7 +341,7 @@ const LP_LISTING_CAP: u64 = 1 << 20;
 /// printers. Each `lpstat` is killed and reaped at the deadline, so a hung one never outlives
 /// the job.
 fn lp_printers(timeout: std::time::Duration) -> Option<Vec<craft_print::Printer>> {
-    let deadline = std::time::Instant::now() + timeout;
+    let deadline = web_time::Instant::now() + timeout;
     let (_, queues) = output_by(craft_print::lpstat_command(), deadline)?;
     // `lpstat -e`, as craft-print runs it (its builder is private): the driverless printers.
     let mut driverless = std::process::Command::new("lpstat");
@@ -354,7 +354,7 @@ fn lp_printers(timeout: std::time::Duration) -> Option<Vec<craft_print::Printer>
 /// than `LP_LISTING_CAP`, or is still running at `deadline`, when it is killed and reaped. The
 /// output is read on its own thread, so a full pipe can't stall the wait, and that thread ends
 /// when the process does.
-fn output_by(mut command: std::process::Command, deadline: std::time::Instant) -> Option<(bool, String)> {
+fn output_by(mut command: std::process::Command, deadline: web_time::Instant) -> Option<(bool, String)> {
     use std::io::Read as _;
     use std::process::Stdio;
     let mut child = command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().ok()?;
@@ -369,7 +369,7 @@ fn output_by(mut command: std::process::Command, deadline: std::time::Instant) -
         loop {
             match child.try_wait() {
                 Ok(Some(status)) => break Some(status),
-                Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(20)),
+                Ok(None) if web_time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(20)),
                 _ => break None,
             }
         }
@@ -379,7 +379,7 @@ fn output_by(mut command: std::process::Command, deadline: std::time::Instant) -
         let _ = child.wait();
         return None;
     };
-    let out = receiver.recv_timeout(deadline.saturating_duration_since(std::time::Instant::now())).ok()?.ok()?;
+    let out = receiver.recv_timeout(deadline.saturating_duration_since(web_time::Instant::now())).ok()?.ok()?;
     let fits = u64::try_from(out.len()).is_ok_and(|n| n <= LP_LISTING_CAP);
     fits.then(|| (status.success(), String::from_utf8_lossy(&out).into_owned()))
 }

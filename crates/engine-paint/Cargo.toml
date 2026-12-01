@@ -25,5 +25,6 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 
 # Core's allocation failpoints, which the brush and fill tests arm.
+web-time = { workspace = true }
 [dev-dependencies]
 photocraft-engine-core = { workspace = true, features = ["failpoints"] }

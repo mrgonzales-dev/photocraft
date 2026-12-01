@@ -97,7 +97,7 @@ impl Deadline {
         let _ = limits;
         Self {
             #[cfg(not(target_arch = "wasm32"))]
-            at: std::time::Instant::now() + std::time::Duration::from_millis(limits.wall_time_ms),
+            at: web_time::Instant::now() + std::time::Duration::from_millis(limits.wall_time_ms),
             abort: Arc::new(Mutex::new(None)),
         }
     }
@@ -111,7 +111,7 @@ impl Deadline {
             return Err(error);
         }
         #[cfg(not(target_arch = "wasm32"))]
-        if std::time::Instant::now() >= self.at {
+        if web_time::Instant::now() >= self.at {
             let error = Error::Limit("time budget".into());
             self.abort(error.clone());
             return Err(error);

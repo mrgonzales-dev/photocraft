@@ -32,7 +32,7 @@ impl Stopwatch {
     pub(crate) fn start() -> Self {
         Stopwatch(
             #[cfg(not(target_arch = "wasm32"))]
-            std::time::Instant::now(),
+            web_time::Instant::now(),
         )
     }
     pub(crate) fn ms(&self) -> f64 {

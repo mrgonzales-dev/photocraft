@@ -438,7 +438,7 @@ mod tests {
             s.execute("edit.fill", json!({"color": [0.2 * k as f32, 0.5, 0.8, 1.0]})).unwrap();
         }
         s.execute("select.deselect", json!({})).unwrap();
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         s.execute("layer.stampVisible", json!({})).unwrap();
         println!("stampVisible 6000x4000, 4 layers: {:.0} ms", t.elapsed().as_secs_f64() * 1000.0);
     }

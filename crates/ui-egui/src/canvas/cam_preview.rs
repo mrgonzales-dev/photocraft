@@ -295,7 +295,7 @@ mod tests {
     /// fixed polling loop; the watchdog bounds a stuck worker without setting its expected speed. Returns the first
     /// shown result whose key is not `skip` (a raw key; 0 takes any).
     fn wait_for(app: &mut PhotocraftApp, now: &mut f64, skip: u64) -> Option<(Arc<Document>, u64)> {
-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(300);
+        let deadline = web_time::Instant::now() + std::time::Duration::from_secs(300);
         loop {
             let shown = step(app, *now);
             if shown.as_ref().is_some_and(|s| s.1 != skip) {
@@ -303,7 +303,7 @@ mod tests {
             }
             let p = app.cam_preview.as_ref()?;
             if let Some(running) = &p.running {
-                let remaining = deadline.checked_duration_since(std::time::Instant::now())?;
+                let remaining = deadline.checked_duration_since(web_time::Instant::now())?;
                 running.finished.recv_timeout(remaining).ok()?;
             } else if shown.is_some() || p.failed == Some(p.key) {
                 return None;

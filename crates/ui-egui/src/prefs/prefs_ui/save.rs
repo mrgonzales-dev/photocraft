@@ -1,7 +1,8 @@
 use photocraft_engine::link_watch::LinkWatchExt;
 use photocraft_engine::prefs::SavedPrefsExt;
-use std::time::Instant;
+use web_time::Instant;
 
+#[cfg(not(target_arch = "wasm32"))]
 use craft::platform::autosave::{AutosaveDoc, interval_for_minutes};
 
 use super::appearance::{canvas_style, sync_appearance, sync_display_scale, sync_tooltips};
@@ -32,7 +33,11 @@ pub fn tick(app: &mut PhotocraftApp, ctx: &egui::Context, now: Instant) {
     app.sync_recent();
     #[cfg(not(target_arch = "wasm32"))]
     super::agents::sync_agent_link(app, ctx);
+    // The deadline block below is desktop-only, so only it keeps the return value.
+    #[cfg(not(target_arch = "wasm32"))]
     let save_at = store_preferences(app, now);
+    #[cfg(target_arch = "wasm32")]
+    let _ = store_preferences(app, now);
     let style = canvas_style(app);
     if let Some(gpu) = app.gpu.as_ref()
         && app.prefs_rt.gpu_style != Some(style)
@@ -40,7 +45,11 @@ pub fn tick(app: &mut PhotocraftApp, ctx: &egui::Context, now: Instant) {
         gpu.set_style(style);
         app.prefs_rt.gpu_style = Some(style);
     }
+    // No autosave services on the web: `Services::autosave` is `None` there, and the
+    // craft-platform timer takes a `std::time::Instant`, which panics on wasm.
+    #[cfg(not(target_arch = "wasm32"))]
     autosave(app, now);
+    #[cfg(not(target_arch = "wasm32"))]
     if let Some(at) = [save_at, app.autosave.deadline()].into_iter().flatten().min() {
         ctx.request_repaint_after(at.saturating_duration_since(now));
     }
@@ -216,6 +225,8 @@ fn link_updates(app: &mut PhotocraftApp, ctx: &egui::Context) {
 ///
 /// A saved or closed document needs no `Autosave::forget` here: the timer's next `due` finds it
 /// clean or gone and lists it in `discard` (craft-platform autosave/timer.rs:124-132).
+/// Desktop only: the web build has no autosave services.
+#[cfg(not(target_arch = "wasm32"))]
 fn autosave(app: &mut PhotocraftApp, now: Instant) {
     if app.services.autosave.is_none() {
         return;

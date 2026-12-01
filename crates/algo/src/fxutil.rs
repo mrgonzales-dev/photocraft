@@ -458,7 +458,7 @@ mod tests {
             let mut out = [0.0f64; 2];
             for (k, f) in [(0usize, box_cols_strided as fn(&mut [f32], usize, usize, usize, usize)), (1, box_cols_n)] {
                 let mut buf = input.clone();
-                let t = std::time::Instant::now();
+                let t = web_time::Instant::now();
                 for _ in 0..5 {
                     f(&mut buf, w, h, n, r);
                 }

@@ -205,9 +205,9 @@ mod tests {
     /// times. It checks once on every pass of the wait loop, which it only enters while another
     /// thread holds admission, so the count says it is waiting there rather than not there yet.
     fn until_checked(checks: &AtomicUsize, n: usize) {
-        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        let deadline = web_time::Instant::now() + Duration::from_secs(10);
         while checks.load(Ordering::SeqCst) < n {
-            assert!(std::time::Instant::now() < deadline, "the second thread never waited at the gate");
+            assert!(web_time::Instant::now() < deadline, "the second thread never waited at the gate");
             std::thread::sleep(Duration::from_millis(1));
         }
     }

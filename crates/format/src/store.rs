@@ -620,7 +620,7 @@ fn lock_bundle(dir: &Path, wait: std::time::Duration) -> Result<Option<std::fs::
     let path = dir.join(SAVE_LOCK);
     validate_bundle_file(dir, &path)?;
     let file = std::fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(&path)?;
-    let start = std::time::Instant::now();
+    let start = web_time::Instant::now();
     loop {
         match file.try_lock() {
             Ok(()) => return Ok(Some(file)),

@@ -301,7 +301,7 @@ mod tests {
         let mut source = Surface::new(PixelFormat::RGBA32F);
         source.fill_rect(Rect::new(0, 0, 3000, 4000), &[1., 0., 0., 0.5]);
         source.fill_rect(Rect::new(3000, 0, 6000, 4000), &[0., 0., 1., 1.]);
-        let started = std::time::Instant::now();
+        let started = web_time::Instant::now();
         let output = apply_with(&source, b, b, None, &Interrupt::NONE).unwrap();
         println!("native Average24MP RGBA32F elapsed_ms={}", started.elapsed().as_millis());
         let p = output.pixel(3000, 2000);

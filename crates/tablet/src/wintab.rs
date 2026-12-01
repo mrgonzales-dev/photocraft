@@ -13,7 +13,8 @@
 
 use std::cell::RefCell;
 use std::ffi::c_void;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use web_time::Instant;
 
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 

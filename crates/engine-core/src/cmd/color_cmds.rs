@@ -2075,10 +2075,10 @@ mod tests {
         })
         .unwrap();
         let mut d = (*s.active().unwrap().doc).clone();
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         convert_document(&mut d, Builtin::CoatedCmyk.profile(), Intent::RelativeColorimetric, true).unwrap();
         eprintln!("convert_document alone: {} ms", t.elapsed().as_millis());
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         s.execute("image.mode.cmyk", json!({})).unwrap();
         eprintln!("6016×6016 RGB8 → CMYK: {} ms", t.elapsed().as_millis());
     }

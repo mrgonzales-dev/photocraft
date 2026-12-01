@@ -377,10 +377,10 @@ mod tests {
     #[test]
     #[ignore]
     fn spell_timing() {
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         let d = Dictionary::english();
         let load = t.elapsed();
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         for w in ["recieve", "teh", "photograpy", "definately", "seperate", "wierd", "acommodate", "begining", "occurence", "untill"] {
             let _ = d.suggest(w, 8);
         }

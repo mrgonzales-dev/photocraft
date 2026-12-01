@@ -2,7 +2,7 @@
 use super::*;
 use photocraft_color::{ColorMode, PixelFormat, SampleType};
 use photocraft_doc::{Layer, LayerContent, Size};
-use std::time::Instant;
+use web_time::Instant;
 
 fn reference(s: &mut Session, p: &Value) {
     let (canvas, px) = sample_pixels(s, true, None).unwrap();

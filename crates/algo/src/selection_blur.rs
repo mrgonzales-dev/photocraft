@@ -828,7 +828,7 @@ mod tests {
             }
             let mut best = f64::MAX;
             for _ in 0..5 {
-                let t = std::time::Instant::now();
+                let t = web_time::Instant::now();
                 let out = if name == "smooth" { smooth(&m, w, h, r) } else { feather(&m, w, h, r) };
                 best = best.min(t.elapsed().as_secs_f64() * 1000.0);
                 assert_eq!(out.len(), m.len());

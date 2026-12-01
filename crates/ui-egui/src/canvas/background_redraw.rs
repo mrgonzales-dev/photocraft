@@ -69,7 +69,7 @@ pub(crate) fn hold_redraws() -> HoldRedraws {
 /// the test watched still has its blocks to draw. Returns `false` after `timeout`.
 #[cfg(test)]
 pub(crate) fn wait_for_held_redraw(app: &PhotocraftApp, doc: DocId, generation: u64, timeout: std::time::Duration) -> bool {
-    let deadline = std::time::Instant::now() + timeout;
+    let deadline = web_time::Instant::now() + timeout;
     loop {
         if let Some(r) = app.redraws.get(&doc)
             && r.worker_generation == generation
@@ -77,7 +77,7 @@ pub(crate) fn wait_for_held_redraw(app: &PhotocraftApp, doc: DocId, generation: 
         {
             return true;
         }
-        if std::time::Instant::now() >= deadline {
+        if web_time::Instant::now() >= deadline {
             return false;
         }
         std::thread::sleep(std::time::Duration::from_millis(1));

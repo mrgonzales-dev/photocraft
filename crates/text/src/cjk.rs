@@ -850,7 +850,7 @@ mod tests {
             font.extend(4u32.to_be_bytes());
         }
         font.extend([0u8; 4]);
-        let start = std::time::Instant::now();
+        let start = web_time::Instant::now();
         assert!(font_file_is_readable(&font));
         assert!(start.elapsed() < std::time::Duration::from_secs(5), "{:?}", start.elapsed());
         font[20..24].copy_from_slice(&u32::MAX.to_be_bytes());

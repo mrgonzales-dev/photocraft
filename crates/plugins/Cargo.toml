@@ -21,6 +21,7 @@ thiserror = { workspace = true }
 wasmi = { version = "2.0.0", default-features = false, features = ["std", "validate", "stable", "portable-dispatch"] }
 
 # Bands run in parallel on native; wasm builds stay single-threaded.
+web-time = { workspace = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rayon = { workspace = true }
 

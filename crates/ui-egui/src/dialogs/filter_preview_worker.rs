@@ -136,12 +136,12 @@ mod tests {
     }
 
     fn finish(worker: &mut Worker) -> (FilterPreviewKey, Result<Computed, String>) {
-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        let deadline = web_time::Instant::now() + std::time::Duration::from_secs(5);
         loop {
             if let Some(result) = worker.poll() {
                 return result;
             }
-            assert!(std::time::Instant::now() < deadline, "preview worker did not finish");
+            assert!(web_time::Instant::now() < deadline, "preview worker did not finish");
             std::thread::sleep(std::time::Duration::from_millis(1));
         }
     }

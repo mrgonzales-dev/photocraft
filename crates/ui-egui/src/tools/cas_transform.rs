@@ -313,9 +313,9 @@ mod tests {
             [Point::new(8.0, 8.0), Point::new(32.0, 8.0), Point::new(32.0, 32.0), Point::new(8.0, 32.0)]
         );
         // The live preview carves a reduced copy in the background.
-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+        let deadline = web_time::Instant::now() + std::time::Duration::from_secs(20);
         while app.transform_preview.as_ref().and_then(|pv| pv.content_aware.as_ref()).is_none_or(|l| l.shown.is_none()) {
-            assert!(std::time::Instant::now() < deadline, "no live preview");
+            assert!(web_time::Instant::now() < deadline, "no live preview");
             tick(&mut app, &ctx);
             std::thread::sleep(std::time::Duration::from_millis(2));
         }

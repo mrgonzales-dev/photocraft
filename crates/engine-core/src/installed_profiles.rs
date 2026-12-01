@@ -120,7 +120,7 @@ pub fn installed() -> Vec<InstalledProfile> {
     if cfg!(target_arch = "wasm32") {
         return Vec::new();
     }
-    type Cache = Mutex<Option<(std::time::Instant, Vec<InstalledProfile>)>>;
+    type Cache = Mutex<Option<(web_time::Instant, Vec<InstalledProfile>)>>;
     static CACHE: std::sync::OnceLock<Cache> = std::sync::OnceLock::new();
     let cache = CACHE.get_or_init(Default::default);
     if let Some((at, list)) = cache.lock().unwrap_or_else(|e| e.into_inner()).as_ref()
@@ -129,7 +129,7 @@ pub fn installed() -> Vec<InstalledProfile> {
         return list.clone();
     }
     let list = scan(&profile_dirs());
-    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some((std::time::Instant::now(), list.clone()));
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some((web_time::Instant::now(), list.clone()));
     list
 }
 

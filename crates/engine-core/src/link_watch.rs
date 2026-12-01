@@ -388,7 +388,7 @@ mod tests {
         std::fs::write(&path, png(10, 10, "#ff0000")).unwrap();
         let (mut s, _) = placed(&path);
         s.start_link_scan();
-        let t0 = std::time::Instant::now();
+        let t0 = web_time::Instant::now();
         while s.link_scan.as_ref().is_some_and(|l| l.lock().unwrap_or_else(std::sync::PoisonError::into_inner).is_none()) {
             assert!(t0.elapsed().as_secs() < 10, "the look never finished");
             std::thread::sleep(std::time::Duration::from_millis(5));
@@ -484,7 +484,7 @@ mod tests {
         let (mut s, id) = placed(&path);
         let look = |s: &mut Session| {
             s.start_link_scan();
-            let t0 = std::time::Instant::now();
+            let t0 = web_time::Instant::now();
             loop {
                 if let Some(r) = s.poll_link_scan() {
                     return r.unwrap();

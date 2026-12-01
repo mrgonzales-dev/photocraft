@@ -345,7 +345,7 @@ mod tests {
             if sel {
                 s.execute("select.rect", json!({"x": 500, "y": 500, "width": 4000, "height": 3000})).unwrap();
             }
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             s.execute(id, json!({})).unwrap();
             println!("{id} 24 MP (selection: {sel}): {:.0} ms", t.elapsed().as_secs_f64() * 1e3);
         }
