@@ -96,8 +96,16 @@ impl PhotocraftApp {
         let changed = match result {
             Ok(()) => memo.remove(&key),
             Err((error, true)) if gpu.fault().is_none() => {
-                let now: chrono::DateTime<chrono::Utc> = std::time::SystemTime::now().into();
-                memo.remember(key, error, now.to_rfc3339());
+                // `web_time`, not `std::time`: wasm32 has no OS clock, and `SystemTime::now`
+                // panics there ("time not implemented on this platform") instead of letting
+                // the canvas fall back to the CPU renderer.
+                let now = web_time::SystemTime::now()
+                    .duration_since(web_time::UNIX_EPOCH)
+                    .ok()
+                    .and_then(|d| chrono::DateTime::<chrono::Utc>::from_timestamp(i64::try_from(d.as_secs()).ok()?, d.subsec_nanos()))
+                    .map(|d| d.to_rfc3339())
+                    .unwrap_or_default();
+                memo.remember(key, error, now);
                 true
             }
             Err(_) => false,
