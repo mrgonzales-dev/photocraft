@@ -6,7 +6,7 @@
 //! unless `PHOTOCRAFT_REQUIRE_WINRES=1` (set by the release packaging script) turns it into a
 //! build error.
 
-#[path = "../photocraft/git_checkout.rs"]
+#[path = "git_checkout.rs"]
 mod git_checkout;
 
 /// Embeds the Windows resources and delay-loads the print-only system DLLs (#8272).
@@ -14,7 +14,7 @@ fn main() -> std::io::Result<()> {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=../../assets/app-icon/photocraft.ico");
     println!("cargo:rerun-if-env-changed=PHOTOCRAFT_REQUIRE_WINRES");
-    println!("cargo:rerun-if-changed=../photocraft/git_checkout.rs");
+    println!("cargo:rerun-if-changed=git_checkout.rs");
     git_checkout::emit();
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return Ok(());

@@ -12,6 +12,7 @@ target/
 *.log
 __pycache__/
 /graphify-out/
+/photocraft-work/
 
 # Checked out inside the workspace by the shared nightly workflows (craft-common-actions).
 /.nightly-tools

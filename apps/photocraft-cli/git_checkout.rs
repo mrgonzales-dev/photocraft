@@ -1,4 +1,4 @@
-//! Build-script helper shared by the `photocraft` and `photocraft-cli` binaries: the git commit
+//! Build-script helper for the `photocraft-cli` binary: the git commit
 //! of the source checkout, so a plain `cargo build` from git reports `0.8.2 (dev build, 6f8505421)`
 //! (#5247). Release builds set `PHOTOCRAFT_BUILD_SHA` instead and are left alone; without git or
 //! outside a checkout of this workspace (a source tarball) nothing is set and the build stays
